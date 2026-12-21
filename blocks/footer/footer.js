@@ -8,9 +8,7 @@ import { loadFragment } from '../fragment/fragment.js';
 export default async function decorate(block) {
   // load footer as fragment
   const footerMeta = getMetadata('footer');
-  const [localeSegment] = window.location.pathname.split('/').filter(Boolean);
-  const localeFooterPath = localeSegment ? `/${localeSegment}/footer` : '/footer';
-  const footerPath = footerMeta ? new URL(footerMeta, window.location).pathname : localeFooterPath;
+  const footerPath = footerMeta ? new URL(footerMeta, window.location).pathname : '/us/footer';
   const fragment = await loadFragment(footerPath);
 
   // decorate footer DOM
