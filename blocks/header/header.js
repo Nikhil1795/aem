@@ -1,6 +1,6 @@
 import { getMetadata } from '../../scripts/aem.js';
 import { loadFragment } from '../fragment/fragment.js';
-import { SITES } from '../../scripts/translate.js';
+import { SITES, loadTranslateWidget } from '../../scripts/translate.js';
 
 // media query match that indicates mobile/tablet width
 const isDesktop = window.matchMedia('(min-width: 900px)');
@@ -54,25 +54,30 @@ function focusNavSection() {
 
 /**
  * Builds the market/language switcher shown in the nav tools area.
- * Links to sibling locale paths on this same site, skipping the current one.
+ * Links to sibling sites (skips the current one) plus, where configured,
+ * the Google Translate widget container (e.g. behrmexico's EN/ES toggle).
  * @returns {Element} The switcher container
  */
 function buildLanguageSwitcher() {
   const wrapper = document.createElement('div');
   wrapper.className = 'nav-language-switcher';
 
-  const [currentLocale] = window.location.pathname.split('/').filter(Boolean);
-  const currentPath = currentLocale ? `/${currentLocale}/` : '/';
+  const currentHost = window.location.hostname;
   const list = document.createElement('ul');
-  SITES.filter((site) => site.path !== currentPath).forEach((site) => {
+  SITES.filter((site) => site.host !== currentHost).forEach((site) => {
     const li = document.createElement('li');
     const a = document.createElement('a');
-    a.href = site.path;
+    a.href = `https://${site.host}/`;
     a.textContent = site.label;
     li.append(a);
     list.append(li);
   });
   wrapper.append(list);
+
+  const translateContainer = document.createElement('div');
+  translateContainer.id = 'google-translate-element';
+  wrapper.append(translateContainer);
+  loadTranslateWidget();
 
   return wrapper;
 }
@@ -136,9 +141,7 @@ function toggleMenu(nav, navSections, forceExpanded = null) {
 export default async function decorate(block) {
   // load nav as fragment
   const navMeta = getMetadata('nav');
-  const [localeSegment] = window.location.pathname.split('/').filter(Boolean);
-  const localeNavPath = localeSegment ? `/${localeSegment}/nav` : '/nav';
-  const navPath = navMeta ? new URL(navMeta, window.location).pathname : localeNavPath;
+  const navPath = navMeta ? new URL(navMeta, window.location).pathname : '/nav';
   const fragment = await loadFragment(navPath);
 
   // decorate nav DOM
