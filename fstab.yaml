@@ -1,2 +1,5 @@
 mountpoints:
   /: https://content.da.live/nikhil1795/aem/
+  /en-ca/: https://content.da.live/nikhil1795/aem/behrcanada/
+  /fr-ca/: https://content.da.live/nikhil1795/aem/behrcanadafrench/
+  /es-mx/: https://content.da.live/nikhil1795/aem/behrmexico/
