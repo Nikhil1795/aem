@@ -364,23 +364,3 @@ header nav .nav-country-switcher .country-menu a:hover {
 header nav .nav-country-switcher .country-menu .is-current a {
   font-weight: 700;
 }
-
-/* Google Translate widget: strip default chrome so it matches the nav */
-header nav #google-translate-element .goog-te-gadget {
-  font-size: 0;
-}
-
-header nav #google-translate-element .goog-te-gadget .goog-te-combo {
-  font-family: var(--body-font-family);
-  font-size: var(--body-font-size-s);
-  margin: 0;
-  padding: 2px 4px;
-}
-
-.goog-te-banner-frame {
-  display: none !important;
-}
-
-body {
-  top: 0 !important;
-}
