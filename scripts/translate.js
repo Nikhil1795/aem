@@ -1,7 +1,7 @@
 import localeConfig from '../locale-config.js';
 
 export const SITES = [
-  { path: '/', label: 'English (US)' },
+  { path: '/us/', label: 'English (US)' },
   { path: '/en-ca/', label: 'English (Canada)' },
   { path: '/fr-ca/', label: 'Français (Canada)' },
   { path: '/es-mx/', label: 'Español (México)' },

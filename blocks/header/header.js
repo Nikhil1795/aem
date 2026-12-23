@@ -134,9 +134,16 @@ function toggleMenu(nav, navSections, forceExpanded = null) {
  * @param {Element} block The header block element
  */
 export default async function decorate(block) {
-  // load nav as fragment
+  // load nav as fragment — resolve the locale-specific nav when no nav metadata is set
   const navMeta = getMetadata('nav');
-  const navPath = navMeta ? new URL(navMeta, window.location).pathname : '/us/nav';
+  let navPath;
+  if (navMeta) {
+    navPath = new URL(navMeta, window.location).pathname;
+  } else {
+    const [first] = window.location.pathname.split('/').filter(Boolean);
+    const locale = SITES.some((site) => site.path === `/${first}/`) ? first : 'us';
+    navPath = `/${locale}/nav`;
+  }
   const fragment = await loadFragment(navPath);
 
   // decorate nav DOM
