@@ -53,27 +53,63 @@ function focusNavSection() {
 }
 
 /**
- * Builds the market/language switcher shown in the nav tools area.
- * Links to sibling locale paths on this same site, skipping the current one.
+ * Builds the country/market switcher dropdown shown in the nav tools area.
+ * A toggle button shows the current country (flag + label); clicking it opens
+ * a menu of every market linking to its locale path. Closes on outside-click
+ * or Escape.
  * @returns {Element} The switcher container
  */
 function buildLanguageSwitcher() {
-  const wrapper = document.createElement('div');
-  wrapper.className = 'nav-language-switcher';
-
   const [currentLocale] = window.location.pathname.split('/').filter(Boolean);
-  const currentPath = currentLocale ? `/${currentLocale}/` : '/';
-  const list = document.createElement('ul');
-  SITES.filter((site) => site.path !== currentPath).forEach((site) => {
-    const li = document.createElement('li');
-    const a = document.createElement('a');
-    a.href = site.path;
-    a.textContent = site.label;
-    li.append(a);
-    list.append(li);
-  });
-  wrapper.append(list);
+  const currentPath = `/${currentLocale}/`;
+  const current = SITES.find((site) => site.path === currentPath) || SITES[0];
 
+  const wrapper = document.createElement('div');
+  wrapper.className = 'nav-country-switcher';
+
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.className = 'country-toggle';
+  toggle.setAttribute('aria-haspopup', 'true');
+  toggle.setAttribute('aria-expanded', 'false');
+  toggle.innerHTML = `<span class="country-flag">${current.flag}</span>`
+    + `<span class="country-label">${current.label}</span>`
+    + '<span class="country-chevron" aria-hidden="true"></span>';
+
+  const menu = document.createElement('ul');
+  menu.className = 'country-menu';
+  menu.setAttribute('role', 'menu');
+  SITES.forEach((site) => {
+    const li = document.createElement('li');
+    li.setAttribute('role', 'none');
+    if (site.path === currentPath) li.classList.add('is-current');
+    const a = document.createElement('a');
+    a.setAttribute('role', 'menuitem');
+    a.href = site.path;
+    if (site.path === currentPath) a.setAttribute('aria-current', 'true');
+    a.innerHTML = `<span class="country-flag">${site.flag}</span>`
+      + `<span class="country-label">${site.label}</span>`;
+    li.append(a);
+    menu.append(li);
+  });
+
+  const closeMenu = () => {
+    wrapper.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+  };
+  toggle.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const open = wrapper.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  document.addEventListener('click', (e) => {
+    if (!wrapper.contains(e.target)) closeMenu();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.code === 'Escape') closeMenu();
+  });
+
+  wrapper.append(toggle, menu);
   return wrapper;
 }
 

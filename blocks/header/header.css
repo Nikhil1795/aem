@@ -267,29 +267,94 @@ header nav .nav-tools {
   grid-area: tools;
 }
 
-/* language/market switcher */
-header nav .nav-language-switcher {
+/* country/market switcher dropdown */
+header nav .nav-country-switcher {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 12px;
 }
 
-header nav .nav-language-switcher ul {
-  display: flex;
-  gap: 12px;
+header nav .nav-country-switcher .country-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   margin: 0;
-  padding: 0;
-  list-style: none;
+  border: 1px solid var(--dark-color, #d2d2d2);
+  border-radius: 999px;
+  padding: 7px 14px;
+  background: var(--background-color);
+  color: inherit;
+  font-family: var(--body-font-family);
   font-size: var(--body-font-size-s);
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+header nav .nav-country-switcher .country-flag {
+  font-size: 1.15em;
+  line-height: 1;
+}
+
+header nav .nav-country-switcher .country-chevron {
+  width: 7px;
+  height: 7px;
+  margin: -2px 0 2px 2px;
+  border: solid currentcolor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  transition: transform 0.2s ease;
+}
+
+header nav .nav-country-switcher.open .country-chevron {
+  margin: 2px 0 -2px 2px;
+  transform: rotate(-135deg);
+}
+
+header nav .nav-country-switcher .country-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 220px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  background: var(--background-color);
+  border: 1px solid var(--light-color, #ebebeb);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 15%);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s;
+  z-index: 3;
+}
+
+header nav .nav-country-switcher.open .country-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+header nav .nav-country-switcher .country-menu a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  color: inherit;
+  font-size: var(--body-font-size-s);
+  text-decoration: none;
   white-space: nowrap;
 }
 
-header nav .nav-language-switcher a {
-  text-decoration: none;
+header nav .nav-country-switcher .country-menu a:hover {
+  background: var(--light-color, #f3f3f3);
 }
 
-header nav .nav-language-switcher a:hover {
-  text-decoration: underline;
+header nav .nav-country-switcher .country-menu .is-current a {
+  font-weight: 700;
 }
 
 /* Google Translate widget: strip default chrome so it matches the nav */

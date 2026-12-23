@@ -1,10 +1,10 @@
 import localeConfig from '../locale-config.js';
 
 export const SITES = [
-  { path: '/us/', label: 'English (US)' },
-  { path: '/en-ca/', label: 'English (Canada)' },
-  { path: '/fr-ca/', label: 'Français (Canada)' },
-  { path: '/es-mx/', label: 'Español (México)' },
+  { path: '/us/', label: 'US (English)', flag: '🇺🇸' },
+  { path: '/en-ca/', label: 'Canada (English)', flag: '🇨🇦' },
+  { path: '/fr-ca/', label: 'Canada (French)', flag: '🇨🇦' },
+  { path: '/es-mx/', label: 'Mexico (Spanish)', flag: '🇲🇽' },
 ];
 
 export function applyLocale() {
