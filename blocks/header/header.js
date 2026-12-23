@@ -200,6 +200,12 @@ export default async function decorate(block) {
     brandLink.className = '';
     brandLink.closest('.button-container').className = '';
   }
+  // point the brand/logo at the current market's home page (authored links are '/')
+  const brandAnchor = navBrand.querySelector('a');
+  if (brandAnchor) {
+    const [brandLocale] = window.location.pathname.split('/').filter(Boolean);
+    brandAnchor.href = SITES.some((site) => site.path === `/${brandLocale}/`) ? `/${brandLocale}/` : '/us/';
+  }
 
   const navSections = nav.querySelector('.nav-sections');
   if (navSections) {
